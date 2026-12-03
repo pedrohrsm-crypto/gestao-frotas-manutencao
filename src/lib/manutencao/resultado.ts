@@ -29,3 +29,6 @@ export class Recusa extends Error {
     this.erro = campos ? { ok: false, codigo, erro, campos } : { ok: false, codigo, erro };
   }
 }
+
+/** Estado de um formulário ligado a uma ação de servidor (`useActionState`): nada, erro tipado ou sucesso. */
+export type EstadoFormulario = ErroAcao | { ok: true; mensagem: string } | null;
