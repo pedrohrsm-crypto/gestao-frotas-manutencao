@@ -1,0 +1,228 @@
+// Modelo de domínio do MVP (fonte: docs/DOMINIO.md).
+// Valores em dinheiro sempre em centavos inteiros (Int).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Perfil {
+  ADMIN
+  GESTOR
+  OFICINA
+  MOTORISTA
+}
+
+enum TipoVeiculo {
+  CARRO
+  UTILITARIO
+  CAMINHAO
+  MOTO
+}
+
+enum EstadoVeiculo {
+  ATIVO
+  EM_MANUTENCAO
+  INATIVO
+}
+
+enum Prioridade {
+  BAIXA
+  MEDIA
+  ALTA
+}
+
+enum EstadoManutencao {
+  SOLICITADA
+  EM_ORCAMENTO
+  AGUARDANDO_APROVACAO
+  APROVADA
+  EM_EXECUCAO
+  CONCLUIDA
+  REPROVADA
+  CANCELADA
+}
+
+enum EstadoOrcamento {
+  ENVIADO
+  APROVADO
+  RECUSADO
+}
+
+enum TipoItemOrcamento {
+  PECA
+  SERVICO
+}
+
+enum AcaoAuditoria {
+  CRIAR
+  ATUALIZAR
+  DESATIVAR
+  TRANSICAO
+}
+
+model Unidade {
+  id       String    @id @default(cuid())
+  nome     String    @unique
+  cidade   String
+  ativo    Boolean   @default(true)
+  usuarios Usuario[]
+  veiculos Veiculo[]
+}
+
+model Usuario {
+  id        String   @id @default(cuid())
+  nome      String
+  email     String   @unique
+  perfil    Perfil
+  unidadeId String?
+  unidade   Unidade? @relation(fields: [unidadeId], references: [id])
+  oficinaId String?
+  oficina   Oficina? @relation(fields: [oficinaId], references: [id])
+  ativo     Boolean  @default(true)
+
+  manutencoesSolicitadas Manutencao[]
+  eventos                EventoManutencao[]
+  auditorias             Auditoria[]
+
+  @@index([perfil])
+  @@index([unidadeId])
+}
+
+model Veiculo {
+  id             String        @id @default(cuid())
+  placa          String        @unique
+  modelo         String
+  marca          String
+  ano            Int
+  tipo           TipoVeiculo
+  quilometragem  Int
+  unidadeId      String
+  unidade        Unidade       @relation(fields: [unidadeId], references: [id])
+  estado         EstadoVeiculo @default(ATIVO)
+  manutencoes    Manutencao[]
+
+  @@index([unidadeId, estado])
+}
+
+model Oficina {
+  id          String       @id @default(cuid())
+  nome        String       @unique
+  cnpj        String       @unique
+  cidade      String
+  telefone    String
+  ativo       Boolean      @default(true)
+  usuarios    Usuario[]
+  orcamentos  Orcamento[]
+  manutencoes Manutencao[]
+}
+
+model Peca {
+  id            String          @id @default(cuid())
+  codigo        String          @unique
+  nome          String
+  precoCentavos Int
+  ativo         Boolean         @default(true)
+  itens         ItemOrcamento[]
+}
+
+model Servico {
+  id            String          @id @default(cuid())
+  codigo        String          @unique
+  nome          String
+  precoCentavos Int
+  ativo         Boolean         @default(true)
+  itens         ItemOrcamento[]
+}
+
+model Manutencao {
+  id                  String           @id @default(cuid())
+  veiculoId           String
+  veiculo             Veiculo          @relation(fields: [veiculoId], references: [id])
+  solicitanteId       String
+  solicitante         Usuario          @relation(fields: [solicitanteId], references: [id])
+  descricao           String
+  prioridade          Prioridade
+  estado              EstadoManutencao @default(SOLICITADA)
+  oficinaId           String?
+  oficina             Oficina?         @relation(fields: [oficinaId], references: [id])
+  orcamentoAprovadoId String?          @unique
+  orcamentoAprovado   Orcamento?       @relation("OrcamentoAprovado", fields: [orcamentoAprovadoId], references: [id])
+  quilometragem       Int
+  criadaEm            DateTime         @default(now())
+  concluidaEm         DateTime?
+
+  orcamentos Orcamento[]        @relation("OrcamentosDaManutencao")
+  eventos    EventoManutencao[]
+
+  @@index([estado])
+  @@index([veiculoId])
+  @@index([oficinaId])
+}
+
+model Orcamento {
+  id            String          @id @default(cuid())
+  manutencaoId  String
+  manutencao    Manutencao      @relation("OrcamentosDaManutencao", fields: [manutencaoId], references: [id])
+  oficinaId     String
+  oficina       Oficina         @relation(fields: [oficinaId], references: [id])
+  totalCentavos Int
+  prazoDias     Int
+  observacao    String          @default("")
+  estado        EstadoOrcamento @default(ENVIADO)
+  criadoEm      DateTime        @default(now())
+  itens         ItemOrcamento[]
+
+  aprovadoEm Manutencao? @relation("OrcamentoAprovado")
+
+  @@index([manutencaoId])
+  @@index([oficinaId])
+}
+
+model ItemOrcamento {
+  id                    String            @id @default(cuid())
+  orcamentoId           String
+  orcamento             Orcamento         @relation(fields: [orcamentoId], references: [id], onDelete: Cascade)
+  tipo                  TipoItemOrcamento
+  pecaId                String?
+  peca                  Peca?             @relation(fields: [pecaId], references: [id])
+  servicoId             String?
+  servico               Servico?          @relation(fields: [servicoId], references: [id])
+  quantidade            Int
+  valorUnitarioCentavos Int
+
+  @@index([orcamentoId])
+}
+
+model EventoManutencao {
+  id           String            @id @default(cuid())
+  manutencaoId String
+  manutencao   Manutencao        @relation(fields: [manutencaoId], references: [id])
+  usuarioId    String
+  usuario      Usuario           @relation(fields: [usuarioId], references: [id])
+  de           EstadoManutencao?
+  para         EstadoManutencao
+  comentario   String            @default("")
+  criadoEm     DateTime          @default(now())
+
+  @@index([manutencaoId, criadoEm])
+}
+
+model Auditoria {
+  id         String        @id @default(cuid())
+  usuarioId  String
+  usuario    Usuario       @relation(fields: [usuarioId], references: [id])
+  acao       AcaoAuditoria
+  entidade   String
+  entidadeId String
+  antes      String?
+  depois     String?
+  criadoEm   DateTime      @default(now())
+
+  @@index([entidade, entidadeId])
+  @@index([criadoEm])
+}
