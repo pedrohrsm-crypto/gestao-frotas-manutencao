@@ -14,3 +14,4 @@ prisma/*.db*
 next-env.d.ts
 .DS_Store
 .vercel
+src/generated/
