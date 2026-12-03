@@ -54,7 +54,7 @@ Nenhuma página imita marca real. Os dados do seed são fictícios.
 - `npm ci`, nunca `npm install` (exceto para adicionar dependência, com o lockfile no PR).
 - Commit no formato `tipo(frente): texto (#issue)`. Commit só por caminho: nunca `git add -A`, `git add .` nem `git commit -a`.
 - Nada entra na `main` sem PR, sem os checks verdes e sem o veredito `aprovar` do `pm-revisor`.
-- Nunca pôr identificador de modelo, dado pessoal ou segredo em arquivo, commit, PR ou README (exceto as linhas de atribuição indicadas pelo sistema).
+- Nunca pôr identificador de modelo, dado pessoal ou segredo em arquivo, commit, PR ou README. **Exceção:** as linhas de atribuição que o sistema indica nos commits (`Co-Authored-By: …` e `Claude-Session: …`) e no corpo do PR são permitidas (decisão do Maestro dos MVPs, 03-Dez-2026, conforme o brief do programa). Continua proibido o identificador de modelo em código, README, docs, título de PR e texto livre. Não se reescreve histórico por causa desses rodapés.
 
 ## Método (seção 18 §8 do framework)
 - Toda saída termina com "Não medido" e "Para o framework", cada lição com a prova (até 5 lições na sessão de frente).
