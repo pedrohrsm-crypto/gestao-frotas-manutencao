@@ -69,7 +69,7 @@ describe("relatório: custo por veículo e por oficina", () => {
 
   it("na tela o dinheiro sai formatado em reais", async () => {
     const r = await relatorio("usr-admin", "custo-por-veiculo", {}, "tela");
-    expect(r.linhas[0]?.[4].replace(/\s/g, " ")).toBe("R$ 1.240,00");
+    expect(r.linhas[0]?.[4]?.replace(/\s/g, " ")).toBe("R$ 1.240,00");
   });
 
   it("filtro de unidade do administrador", async () => {
