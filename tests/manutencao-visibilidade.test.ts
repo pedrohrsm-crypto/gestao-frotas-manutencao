@@ -11,7 +11,7 @@ import {
 } from "@/lib/manutencao/consultas";
 import { abrirParaOrcamento, aprovarOrcamento, cancelarManutencao } from "@/lib/manutencao/servico";
 import { podeVer } from "@/lib/manutencao/visibilidade";
-import { clienteDeTeste, semearBancoDeTeste, usuarioDoSeed } from "./auxiliares/banco-seed";
+import { clienteDeTeste, limparBancoDeTeste, semearBancoDeTeste, usuarioDoSeed } from "./auxiliares/banco-seed";
 
 const db = clienteDeTeste();
 
@@ -20,6 +20,7 @@ beforeAll(() => {
 });
 
 afterAll(async () => {
+  await limparBancoDeTeste(db);
   await db.$disconnect();
 });
 

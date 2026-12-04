@@ -25,3 +25,19 @@ export async function usuarioDoSeed(db: BancoDeTeste, id: string): Promise<Usuar
   });
   return u;
 }
+
+/** Esvazia o banco de teste (ordem das chaves estrangeiras) para não atrapalhar os testes de outros arquivos. */
+export async function limparBancoDeTeste(db: BancoDeTeste): Promise<void> {
+  await db.auditoria.deleteMany();
+  await db.eventoManutencao.deleteMany();
+  await db.manutencao.updateMany({ data: { orcamentoAprovadoId: null } });
+  await db.itemOrcamento.deleteMany();
+  await db.orcamento.deleteMany();
+  await db.manutencao.deleteMany();
+  await db.veiculo.deleteMany();
+  await db.usuario.deleteMany();
+  await db.oficina.deleteMany();
+  await db.peca.deleteMany();
+  await db.servico.deleteMany();
+  await db.unidade.deleteMany();
+}

@@ -15,7 +15,7 @@ import {
 } from "@/lib/manutencao/servico";
 import type { Resultado } from "@/lib/manutencao/resultado";
 import type { UsuarioComPerfil } from "@/lib/permissoes";
-import { clienteDeTeste, semearBancoDeTeste, usuarioDoSeed } from "./auxiliares/banco-seed";
+import { clienteDeTeste, limparBancoDeTeste, semearBancoDeTeste, usuarioDoSeed } from "./auxiliares/banco-seed";
 
 const db = clienteDeTeste();
 let motorista: UsuarioComPerfil;
@@ -36,6 +36,7 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
+  await limparBancoDeTeste(db);
   await db.$disconnect();
 });
 
