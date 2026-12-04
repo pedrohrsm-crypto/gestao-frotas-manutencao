@@ -1,0 +1,57 @@
+/* Linha do tempo do histórico de manutenções do veículo. Só tokens de globals.css e rem. */
+
+.resumo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espaco-2) var(--espaco-6);
+  margin-bottom: var(--espaco-4);
+}
+
+.total {
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.linha {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--espaco-3);
+}
+
+.item {
+  border-left: 0.25rem solid var(--cor-borda);
+  padding: var(--espaco-1) 0 var(--espaco-1) var(--espaco-3);
+  display: grid;
+  gap: var(--espaco-1);
+}
+
+.itemTopo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-2);
+}
+
+.descricao {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-1) var(--espaco-4);
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--cor-texto-suave);
+}
+
+.meta dd {
+  display: inline;
+  margin: 0;
+  color: var(--cor-texto);
+}

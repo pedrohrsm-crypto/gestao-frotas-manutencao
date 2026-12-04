@@ -1,0 +1,29 @@
+/* Estilos dos relatórios. Só tokens de globals.css e rem. */
+
+.periodo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--espaco-3);
+}
+
+.periodo > :global(.campo) {
+  flex: 1 1 10rem;
+}
+
+.cabecalhoDoRelatorio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+  margin-bottom: var(--espaco-3);
+}
+
+.cabecalhoDoRelatorio h2 {
+  margin: 0;
+}
+
+.descricao {
+  margin: 0 0 var(--espaco-3);
+}

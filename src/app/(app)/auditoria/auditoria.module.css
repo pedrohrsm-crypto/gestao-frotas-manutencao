@@ -1,0 +1,38 @@
+/* Estilos da auditoria. Só tokens de globals.css e rem. */
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--espaco-3);
+}
+
+.filtros > :global(.campo) {
+  flex: 1 1 10rem;
+}
+
+.paginacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+}
+
+.comparacao {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--espaco-4);
+}
+
+.json {
+  margin: 0;
+  padding: var(--espaco-3);
+  background: var(--cor-superficie-suave);
+  border: var(--borda-fina) solid var(--cor-borda);
+  border-radius: var(--raio-pequeno);
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
