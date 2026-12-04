@@ -58,6 +58,14 @@ O detalhe do domínio está em [`docs/DOMINIO.md`](docs/DOMINIO.md).
 
 As imagens e o GIF são gerados do app real por `npm run capturas` (ver [Capturas](#capturas)).
 
+## Demonstração
+
+<!-- link-demo -->
+
+A demonstração publicada é **somente leitura**: abre com os dados fictícios do seed, deixa escolher o perfil em "entrar como" e navegar por todas as telas, mas recusa qualquer escrita no servidor com a mensagem "Esta é uma demonstração somente leitura." Nada é gravado, e o banco volta ao seed a cada instância. Para testar o fluxo completo (criar, orçar, aprovar), rode o projeto localmente (próxima seção).
+
+O modo é ligado por `DEMO_SOMENTE_LEITURA=1`; o passo a passo de publicação está em [`docs/DEMO.md`](docs/DEMO.md).
+
 ## Como rodar
 
 Pré-requisito: **Node 22** (`.nvmrc`). Não há banco online nem conta externa: o banco é um arquivo SQLite local.

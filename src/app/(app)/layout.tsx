@@ -3,6 +3,7 @@ import { exigirUsuario } from "@/lib/sessao";
 import { ROTULO_PERFIL } from "@/lib/permissoes";
 import { secoesVisiveis } from "@/lib/navegacao";
 import { Navegacao } from "@/components/ui/Navegacao";
+import { modoDemo } from "@/lib/demo";
 import { sair } from "../entrar/acoes";
 
 export default async function LayoutDoApp({ children }: { children: React.ReactNode }) {
@@ -14,6 +15,11 @@ export default async function LayoutDoApp({ children }: { children: React.ReactN
       <a href="#conteudo" className="pular-para-conteudo">
         Pular para o conteúdo
       </a>
+      {modoDemo() ? (
+        <div className="faixa-demo" role="status">
+          Demonstração — somente leitura. Dados fictícios; nada é gravado.
+        </div>
+      ) : null}
       <header className="topo">
         <div className="topo__barra">
           <Link href="/" className="marca">

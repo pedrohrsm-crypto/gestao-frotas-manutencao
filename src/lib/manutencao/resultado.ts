@@ -5,6 +5,7 @@
 export type CodigoErro =
   | "VALIDACAO"
   | "SEM_PERMISSAO"
+  | "SOMENTE_LEITURA"
   | "NAO_ENCONTRADO"
   | "TRANSICAO_INVALIDA"
   | "CONFLITO"

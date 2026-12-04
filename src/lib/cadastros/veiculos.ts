@@ -1,4 +1,5 @@
 import type { Prisma, PrismaClient } from "@/generated/prisma/client";
+import { exigirEscrita } from "@/lib/demo";
 import { registrarAuditoria } from "@/lib/auditoria";
 import { escopos, pode } from "@/lib/permissoes";
 import type { UsuarioSessao } from "@/lib/sessao";
@@ -90,6 +91,8 @@ const instantaneo = (v: { placa: string; modelo: string; marca: string; ano: num
 const MSG_PLACA_DUPLICADA = "Já existe um veículo com esta placa.";
 
 export async function criarVeiculo(db: PrismaClient, usuario: Usuario, entrada: Partial<EntradaVeiculo>): Promise<ResultadoAcao> {
+  const demo = exigirEscrita();
+  if (demo) return demo;
   const validacao = validarVeiculo(entrada);
   if (!validacao.ok) return recusa("Corrija os campos destacados.", validacao.campos);
   const valores = validacao.valores;
@@ -118,6 +121,8 @@ export async function criarVeiculo(db: PrismaClient, usuario: Usuario, entrada: 
 }
 
 export async function editarVeiculo(db: PrismaClient, usuario: Usuario, id: string, entrada: Partial<EntradaVeiculo>): Promise<ResultadoAcao> {
+  const demo = exigirEscrita();
+  if (demo) return demo;
   const validacao = validarVeiculo(entrada);
   if (!validacao.ok) return recusa("Corrija os campos destacados.", validacao.campos);
   const valores = validacao.valores;
@@ -156,6 +161,8 @@ export async function alterarSituacaoVeiculo(
   id: string,
   acao: "desativar" | "reativar",
 ): Promise<ResultadoAcao> {
+  const demo = exigirEscrita();
+  if (demo) return demo;
   return db.$transaction(async (tx) => {
     const atual = await tx.veiculo.findUnique({ where: { id } });
     if (!atual) return naoEncontrado("Veículo");
