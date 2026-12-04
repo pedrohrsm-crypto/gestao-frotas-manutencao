@@ -5,7 +5,7 @@
 | Coluna | Itens |
 |---|---|
 | Opções | — |
-| Pronta para começar | #4 historico-relatorios (espera #2 e #3) · #5 readme-vitrine (espera #4) |
+| Pronta para começar | #4 historico-relatorios (espera #3) · #5 readme-vitrine (espera #4) |
 | Execução (WIP 1) | #3 fluxo-manutencao (parada pelo limite de 5 h em 03-Dez; retomada em 04-Dez) |
 | Integração (WIP 2) | — |
 | Concluída | #1 fundacao (PR #10, merge da59964) · #2 cadastros (PR #12, merge 84bd9dc) |

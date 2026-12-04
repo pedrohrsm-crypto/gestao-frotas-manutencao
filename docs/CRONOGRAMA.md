@@ -19,7 +19,7 @@
 
 ## 3. Premissas do calendário
 - Tempo de resposta do dono: não se aplica (D6).
-- Sessões: até 2 frentes em paralelo (D5); frentes novas seguram se a cota entrar em `allowed_warning`.
+- Sessões: 1 frente por vez (D5, desde 04-Dez-2026; ver `docs/GESTAO.md` §2); frentes novas seguram se a cota entrar em `allowed_warning`.
 - Fora deste cronograma: deploy público (só se a Vercel do Pedro já estiver conectada).
 
 ## 4. Na retro

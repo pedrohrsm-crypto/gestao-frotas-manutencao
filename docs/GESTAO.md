@@ -11,7 +11,7 @@
 - **Problema e para quem:** frotas de empresas com várias unidades controlam manutenção por planilha e mensagem; perdem o histórico do veículo, aprovam orçamento sem comparar e não sabem quem mudou o quê. O MVP mostra o fluxo inteiro — da solicitação do motorista à conclusão na oficina, com aprovação do gestor — com histórico, relatórios e auditoria.
 - **Objetivo do próximo marco:** MVP de portfólio publicado no GitHub, com o essencial de ponta a ponta, testes, CI verde e README com prints e GIF.
 - **Critério de sucesso (valor, não esforço):** quem abre o repositório roda o projeto com 3 comandos (`npm ci`, `npm run db:setup`, `npm run dev`) e percorre o fluxo completo com os 4 perfis em menos de 5 minutos; CI verde na `main`.
-- **Limites:** até 2 semanas (referência D7) · orçamento R$ 0 (plano gratuito; sem banco online, D4) · cota de IA compartilhada com os 7 PMs (máx. 2 frentes, D5).
+- **Limites:** até 2 semanas (referência D7) · orçamento R$ 0 (plano gratuito; sem banco online, D4) · cota de IA compartilhada com os 7 PMs (máx. 1 frente por vez, D5; ver §2).
 - **Fora do escopo:** login real, multi-inquilino, notificações por e-mail, integração com telemetria/GPS, controle de estoque de peças, app mobile, upload de arquivos.
 
 ## 2. Definição de Fluxo (Kanban)
@@ -54,7 +54,7 @@ A coluna "Validação com cliente" não se aplica: MVP de portfólio, sem client
 ## 6. Orçamento mensal
 | Item | Previsto | Limite ou cota | Alerta |
 |---|---|---|---|
-| IA | fatia compartilhada pelos 7 PMs | máx. 2 frentes (D5) | `rate_limit_info` em `allowed_warning` → segurar frentes novas |
+| IA | fatia compartilhada pelos 7 PMs | máx. 1 frente por vez (D5; ver §2) | `rate_limit_info` em `allowed_warning` → segurar frentes novas |
 | Hospedagem | R$ 0 | Vercel gratuita, só se já conectada | — |
 
 ## 7. Partes interessadas
