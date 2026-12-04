@@ -322,6 +322,7 @@ h3 {
 
 .filtros__acoes {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--espaco-2);
 }
 

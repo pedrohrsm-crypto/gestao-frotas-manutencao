@@ -1,6 +1,7 @@
 /* Estilos da auditoria. Só tokens de globals.css e rem. */
 
 .filtros {
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -9,6 +10,12 @@
 
 .filtros > :global(.campo) {
   flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.filtros :global(.campo__controle) {
+  width: 100%;
+  min-width: 0;
 }
 
 .paginacao {

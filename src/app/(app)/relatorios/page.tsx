@@ -80,7 +80,7 @@ export default async function Pagina({ searchParams }: { searchParams: Parametro
               celula: (linha) => linha[i],
             }));
             return (
-              <section key={id} className="cartao" aria-labelledby={`rel-${id}`}>
+              <section key={id} className={`cartao ${estilos.relatorio}`} aria-labelledby={`rel-${id}`}>
                 <div className={estilos.cabecalhoDoRelatorio}>
                   <h2 id={`rel-${id}`}>{relatorio.titulo}</h2>
                   <a
