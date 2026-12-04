@@ -5,7 +5,7 @@
  * Quem chama passa texto já formatado (dinheiro e datas vêm de `src/lib/formato.ts`).
  */
 
-export const BOM = "﻿";
+export const BOM = String.fromCharCode(0xfeff);
 export const SEPARADOR = ";";
 export const QUEBRA_DE_LINHA = "\r\n";
 
