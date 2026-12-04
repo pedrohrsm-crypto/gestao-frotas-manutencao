@@ -75,3 +75,19 @@ export function quilometragem(km: number): string {
   }
   return `${new Intl.NumberFormat("pt-BR").format(km)} km`;
 }
+
+/** Centavos inteiros → "1234,56" (reais com vírgula, sem símbolo nem separador de milhar): valor de célula de CSV. */
+export function reaisParaCsv(centavos: number): string {
+  if (!Number.isSafeInteger(centavos)) {
+    throw new TypeError(`Valor em dinheiro deve ser centavos inteiros; recebido: ${centavos}`);
+  }
+  const sinal = centavos < 0 ? "-" : "";
+  const absoluto = Math.abs(centavos);
+  return `${sinal}${Math.floor(absoluto / 100)},${String(absoluto % 100).padStart(2, "0")}`;
+}
+
+/** Número decimal com vírgula e `casas` casas fixas: (3.5, 1) → "3,5". */
+export function decimal(valor: number, casas: number): string {
+  if (!Number.isFinite(valor)) throw new TypeError(`Número inválido: ${valor}`);
+  return new Intl.NumberFormat("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas, useGrouping: false }).format(valor);
+}

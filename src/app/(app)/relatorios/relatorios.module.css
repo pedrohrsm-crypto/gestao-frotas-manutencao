@@ -1,0 +1,41 @@
+/* Estilos dos relatórios. Só tokens de globals.css e rem. */
+
+.periodo {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--espaco-3);
+}
+
+.periodo > :global(.campo) {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.periodo :global(.campo__controle) {
+  width: 100%;
+  min-width: 0;
+}
+
+.cabecalhoDoRelatorio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+  margin-bottom: var(--espaco-3);
+}
+
+.cabecalhoDoRelatorio h2 {
+  margin: 0;
+}
+
+.descricao {
+  margin: 0 0 var(--espaco-3);
+}
+
+/* Sem isto a tabela larga estica a coluna da grade e a página rola na horizontal em 360 px. */
+.relatorio {
+  min-width: 0;
+}

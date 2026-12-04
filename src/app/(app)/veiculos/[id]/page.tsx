@@ -67,7 +67,7 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
           Voltar à lista
         </Link>
       </div>
-      <HistoricoDeManutencoes veiculoId={veiculo.id} />
+      <HistoricoDeManutencoes veiculoId={veiculo.id} usuario={usuario} />
     </section>
   );
 }
