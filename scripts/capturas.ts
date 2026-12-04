@@ -74,6 +74,7 @@ async function adicionarItem(page: Page, n: number, item: string, quantidade: st
 async function imagensEstaticas(page: Page) {
   console.log("Imagens estáticas");
   await entrarComo(page, "Beatriz Lima", "Gestor de frota");
+  await page.mouse.move(0, 0); // sem hover nos cartões
   await foto(page, "painel.png");
 
   await page.goto("/veiculos?estado=ATIVO&q=Furg");
@@ -113,7 +114,7 @@ async function quadrosDoFluxo(page: Page, pasta: string): Promise<number> {
     n += 1;
     await page.screenshot({ path: path.join(pasta, `q${String(n).padStart(2, "0")}.png`), style: ESCONDER_INDICADOR });
   };
-  const descricao = `Vibração no volante acima de 80 km/h (captura ${new Date().toISOString().slice(0, 10)})`;
+  const descricao = `Vibração no volante acima de 80 km/h (captura de demonstração)`;
 
   await entrarComo(page, "Eduardo Reis", "Motorista");
   await page.goto("/manutencoes/nova");
@@ -181,7 +182,11 @@ async function main() {
   mkdirSync(SAIDA, { recursive: true });
   const servidor = await subirAppSeNecessario();
   const pastaQuadros = mkdtempSync(path.join(tmpdir(), "quadros-"));
-  const navegador = await chromium.launch();
+  const navegador = await chromium.launch({
+    // O campo de data do Chromium headless só sai dd/mm/aaaa com a língua do navegador e do ambiente em pt-BR.
+    args: ["--lang=pt-BR"],
+    env: { ...process.env, LANG: "pt_BR.UTF-8", LANGUAGE: "pt_BR" },
+  });
   try {
     const contexto = await navegador.newContext({
       baseURL: URL_BASE,

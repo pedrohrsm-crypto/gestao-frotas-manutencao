@@ -93,10 +93,10 @@ npm run build
 npm run e2e         # Playwright: sobe o app com o banco de seed
 ```
 
-Números medidos em 2026-12-04, no commit `abd48db` (`main`), com Node 22:
+Números medidos em 2026-12-04, no commit `94b48c4` (cabeça da frente `readme-vitrine`), com Node 22:
 
 - `npm test`: **232 testes aprovados em 16 arquivos**.
-- `npm run e2e --list`: **19 testes em 5 arquivos**, incluindo `e2e/ponta-a-ponta.spec.ts`, que percorre o fluxo
+- `npm run e2e -- --list`: **19 testes em 5 arquivos**, incluindo `e2e/ponta-a-ponta.spec.ts`, que percorre o fluxo
   com os quatro perfis e confere o rastro no histórico do veículo, no CSV e na auditoria.
 
 O CI (GitHub Actions) roda lint, typecheck, testes, build e e2e em cada PR e na `main`.
@@ -109,7 +109,7 @@ npm run capturas     # regenera docs/img/*.png e docs/img/fluxo.gif
 ```
 
 O script (`scripts/capturas.ts`) usa o Playwright (Chromium, `locale: pt-BR`, fuso de São Paulo) para navegar o
-app com os usuários do seed e salvar as imagens; sobe o `npm run dev` sozinho se ele não estiver no ar. O GIF é
+app com os usuários do seed e salvar as imagens; sobe o `npm run dev` sozinho (porta 3100, ou a de `CAPTURAS_URL`) se ele não estiver no ar. O GIF é
 montado a partir de quadros PNG pelo **ffmpeg** do sistema (paleta própria), que precisa estar no `PATH`.
 As imagens de `docs/img/qa/` são as capturas de verificação visual de cada frente (360 px e escala de 140%).
 
