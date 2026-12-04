@@ -1,0 +1,170 @@
+/* Estilos do fluxo de manutenção. Só tokens de globals.css e rem. */
+
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+}
+
+.cabecalho h1 {
+  margin: 0;
+}
+
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--espaco-3) var(--espaco-6);
+  margin: 0;
+}
+
+.resumo dt {
+  font-size: 0.8125rem;
+  color: var(--cor-texto-suave);
+}
+
+.resumo dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.descricao {
+  margin: 0 0 var(--espaco-4);
+  overflow-wrap: anywhere;
+}
+
+.secao {
+  display: grid;
+  gap: var(--espaco-3);
+}
+
+.secao h2 {
+  margin: 0;
+}
+
+.acoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--espaco-4);
+}
+
+.orcamento {
+  display: grid;
+  gap: var(--espaco-3);
+}
+
+.orcamentoTopo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-2) var(--espaco-4);
+}
+
+.orcamentoTopo h3 {
+  margin: 0;
+}
+
+.orcamentoTotal {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.itens {
+  border: var(--borda-fina) solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: var(--espaco-3) var(--espaco-4);
+  display: grid;
+  gap: var(--espaco-3);
+  min-width: 0;
+}
+
+.itens legend {
+  font-weight: 600;
+  padding: 0 var(--espaco-2);
+}
+
+.linhaItem {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: var(--espaco-3);
+  align-items: end;
+  padding-bottom: var(--espaco-3);
+  border-bottom: var(--borda-fina) solid var(--cor-borda);
+}
+
+.total {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.duasColunas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--espaco-4);
+  align-items: start;
+}
+
+.linhaDoTempo {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+
+.evento {
+  position: relative;
+  padding: 0 0 var(--espaco-4) var(--espaco-6);
+  border-left: var(--contorno-foco) solid var(--cor-borda);
+  margin-left: var(--espaco-2);
+}
+
+.evento::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--espaco-2) - var(--contorno-foco) / 2 - var(--borda-fina));
+  top: 0.375rem;
+  width: var(--espaco-3);
+  height: var(--espaco-3);
+  border-radius: 50%;
+  background: var(--cor-primaria);
+  border: var(--borda-fina) solid var(--cor-superficie);
+}
+
+.evento:last-child {
+  padding-bottom: 0;
+  border-left-color: transparent;
+}
+
+.eventoTopo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-2) var(--espaco-3);
+}
+
+.eventoMeta {
+  font-size: 0.875rem;
+  color: var(--cor-texto-suave);
+  margin: var(--espaco-1) 0 0;
+}
+
+.eventoComentario {
+  margin: var(--espaco-1) 0 0;
+  overflow-wrap: anywhere;
+}
+
+.vazio {
+  margin: 0;
+  color: var(--cor-texto-suave);
+}
+
+@media (max-width: 40rem) {
+  .linhaItem {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
