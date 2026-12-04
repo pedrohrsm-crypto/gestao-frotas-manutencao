@@ -62,7 +62,7 @@ Nenhuma página imita marca real. Os dados do seed são fictícios.
 
 ## Gestão (Kanban — seção 09 do framework; detalhe em `docs/GESTAO.md`)
 - Quadro: `docs/gestao/BOARD.md` (o GitHub Projects exige GraphQL, indisponível nas sessões) + issues com labels.
-- WIP de execução deste MVP: **2 frentes ao mesmo tempo** (D5).
+- WIP de execução deste MVP: **1 frente por vez** (D5 aplicada pelo Maestro em 04-Dez-2026, depois de os 7 MVPs estourarem o limite de 5 h; antes eram 2).
 - Riscos e decisões são issues (`risco`, `decisao`).
 - Relatórios de sprint em `docs/gestao/sprints/AAAA-Sss.md`.
 

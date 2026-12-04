@@ -20,7 +20,7 @@
 | Opções | Ideia registrada | — |
 | Pronta para começar | Cumpre a Definição de Pronto (brief em issue `frente`) | 5 |
 | *— ponto de compromisso —* | | |
-| Execução | Sessão de frente criada | **2** (D5) |
+| Execução | Sessão de frente criada | **1** (D5; era 2 até 04-Dez-2026) |
 | Integração | PR com portões verdes, em revisão do `pm-revisor` | 2 |
 | Concluída | Integrada na `main` por merge commit | — |
 
@@ -64,7 +64,7 @@ A coluna "Validação com cliente" não se aplica: MVP de portfólio, sem client
 | Maestro | Padrão e cota entre os 7 MVPs | Bloqueio real e aviso de MVP pronto, por mensagem agendada |
 
 ## 8. Recursos e capacidade
-- **Capacidade:** 2 sessões de frente em paralelo · PM revisa e integra.
+- **Capacidade:** 1 sessão de frente por vez (desde 04-Dez-2026) · PM revisa e integra.
 - **Latência de decisão do dono:** não se aplica (D6: o brief do Maestro é o aceite).
 
 ## 9. Linha de base das métricas de fluxo
