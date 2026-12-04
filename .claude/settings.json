@@ -7,8 +7,6 @@
       "Bash(gh api repos/pedrohrsm-crypto/gestao-frotas-manutencao/:*)",
       "Bash(gh api -X POST repos/pedrohrsm-crypto/gestao-frotas-manutencao/:*)",
       "Bash(gh api --method POST repos/pedrohrsm-crypto/gestao-frotas-manutencao/:*)",
-      "Bash(gh api -X PUT repos/pedrohrsm-crypto/gestao-frotas-manutencao/:*)",
-      "Bash(gh api --method PUT repos/pedrohrsm-crypto/gestao-frotas-manutencao/:*)",
       "Bash(gh api -X PATCH repos/pedrohrsm-crypto/gestao-frotas-manutencao/:*)",
       "Bash(gh api --method PATCH repos/pedrohrsm-crypto/gestao-frotas-manutencao/:*)"
     ],
