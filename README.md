@@ -60,7 +60,7 @@ As imagens e o GIF são gerados do app real por `npm run capturas` (ver [Captura
 
 ## Demonstração
 
-<!-- link-demo -->
+**Acesse:** [gestao-frotas-manutencao.vercel.app](https://gestao-frotas-manutencao.vercel.app) <!-- link-demo -->
 
 A demonstração publicada é **somente leitura**: abre com os dados fictícios do seed, deixa escolher o perfil em "entrar como" e navegar por todas as telas, mas recusa qualquer escrita no servidor com a mensagem "Esta é uma demonstração somente leitura." Nada é gravado, e o banco volta ao seed a cada instância. Para testar o fluxo completo (criar, orçar, aprovar), rode o projeto localmente (próxima seção).
 
@@ -101,11 +101,12 @@ npm run build
 npm run e2e         # Playwright: sobe o app com o banco de seed
 ```
 
-Números medidos em 2026-12-04, no commit `94b48c4` (cabeça da frente `readme-vitrine`), com Node 22:
+Números medidos em 2026-12-05, na `main` no commit `78712db`, com Node 22.23.5:
 
-- `npm test`: **232 testes aprovados em 16 arquivos**.
-- `npm run e2e -- --list`: **19 testes em 5 arquivos**, incluindo `e2e/ponta-a-ponta.spec.ts`, que percorre o fluxo
-  com os quatro perfis e confere o rastro no histórico do veículo, no CSV e na auditoria.
+- `npm test`: **239 testes aprovados em 17 arquivos**.
+- `npx playwright test --list`: **21 testes em 6 arquivos**, incluindo `e2e/ponta-a-ponta.spec.ts`, que percorre o
+  fluxo com os quatro perfis e confere o rastro no histórico do veículo, no CSV e na auditoria, e `e2e/demo.spec.ts`,
+  que confere o modo demonstração.
 
 O CI (GitHub Actions) roda lint, typecheck, testes, build e e2e em cada PR e na `main`.
 
