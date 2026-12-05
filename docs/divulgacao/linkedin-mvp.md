@@ -1,4 +1,4 @@
-# Post no LinkedIn — gestao-frotas-manutencao — MVP — 2026-12-04
+# Post no LinkedIn — gestao-frotas-manutencao — MVP — 2026-12-05
 
 > Autor do rascunho: PM do projeto · Onde fica: `docs/divulgacao/linkedin-mvp.md`
 > Projeto: pessoal (portfólio) · Repositório: público · Pode publicar? sim
@@ -12,14 +12,14 @@
 - [x] Corpo com menos de 1.300 caracteres; o gancho cabe antes do "ver mais".
 
 ## Texto (português)
-Manutenção de frota por planilha e WhatsApp: o histórico do veículo some, o orçamento é aprovado sem comparar e ninguém sabe quem mudou o quê.
+Manutenção de frota por planilha e mensagens soltas: o histórico do veículo some, o orçamento é aprovado sem comparar e ninguém sabe quem mudou o quê.
 
 Construí um MVP de gestão de frotas e manutenção para atacar essas três dores.
 
 • 4 perfis (administrador, gestor, oficina e motorista), cada um vendo só o que lhe cabe, com a permissão conferida no servidor
 • Fluxo completo: solicitação → orçamentos de várias oficinas → aprovação do gestor → execução e conclusão
 • Histórico por veículo, relatórios com exportação CSV e log de auditoria com o antes e o depois
-• 232 testes automatizados e 19 testes de ponta a ponta, rodando no CI a cada mudança
+• 239 testes automatizados e 21 testes de ponta a ponta, rodando no CI a cada mudança
 
 Stack: Next.js, TypeScript, Prisma e SQLite. O trabalho foi organizado em frentes, cada uma entregue por PR com revisão e CI verde antes do merge.
 
@@ -37,7 +37,7 @@ Demonstração (somente leitura): https://gestao-frotas-manutencao.vercel.app
 | Número no texto | Fonte | Data |
 |---|---|---|
 | 4 perfis | `docs/DOMINIO.md` §Permissões; `src/lib/permissoes.ts` | 2026-12-04 |
-| 232 testes automatizados | `npm test` no commit 94b48c4 (README, "Como rodar os testes"); reconferido pelo `pm-revisor` no PR #21 | 2026-12-04 |
-| 19 testes de ponta a ponta | `npm run e2e -- --list` no commit 94b48c4 (README); reconferido pelo `pm-revisor` no PR #21 | 2026-12-04 |
+| 239 testes automatizados | `npm test` na `main` 78712db (17 arquivos), medido pelo PM; também no README, "Como rodar os testes" | 2026-12-05 |
+| 21 testes de ponta a ponta | `npx playwright test --list` na `main` 78712db (6 arquivos), medido pelo PM; também no README | 2026-12-05 |
 | Demonstração no ar | deploy de produção na Vercel do commit 78712db; `/entrar` 200, telas de leitura 200, escrita recusada (conferido pelo PM com Playwright) | 2026-12-05 |
 | CI a cada mudança | `.github/workflows/ci.yml` (pull_request e push na main) | 2026-12-04 |
