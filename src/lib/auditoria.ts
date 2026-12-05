@@ -1,3 +1,4 @@
+import { modoDemo } from "@/lib/demo";
 import type { AcaoAuditoria, Prisma } from "@/generated/prisma/client";
 
 /**
@@ -20,6 +21,9 @@ function serializar(valor: unknown): string | null {
 }
 
 export async function registrarAuditoria(tx: Prisma.TransactionClient, registro: RegistroAuditoria) {
+  // Rede de segurança: a guarda de verdade fica antes da escrita (`exigirEscrita`); se uma escrita
+  // escapar dela, a transação inteira cai aqui em vez de gravar no modo demonstração.
+  if (modoDemo()) throw new Error("Escrita bloqueada: modo demonstração somente leitura");
   if (!registro.usuarioId || !registro.entidade || !registro.entidadeId) {
     throw new Error("Auditoria incompleta: usuarioId, entidade e entidadeId são obrigatórios");
   }

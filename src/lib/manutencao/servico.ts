@@ -11,6 +11,7 @@
 import type { PrismaClient, Prisma } from "@/generated/prisma/client";
 import type { Prioridade, TipoItemOrcamento } from "@/generated/prisma/enums";
 import { registrarAuditoria } from "@/lib/auditoria";
+import { exigirEscrita } from "@/lib/demo";
 import type { UsuarioComPerfil } from "@/lib/permissoes";
 import { pode } from "@/lib/permissoes";
 import {
@@ -41,6 +42,9 @@ export const LIMITES = {
 export const PRIORIDADES: readonly Prioridade[] = ["BAIXA", "MEDIA", "ALTA"];
 
 async function emTransacao<T>(db: PrismaClient, corpo: (tx: Tx) => Promise<T>): Promise<Resultado<T>> {
+  // Ponto único de escrita do fluxo: no modo demonstração nada chega ao banco.
+  const demo = exigirEscrita();
+  if (demo) return demo;
   try {
     const dados = await db.$transaction(corpo, { timeout: 20_000 });
     return { ok: true, dados };

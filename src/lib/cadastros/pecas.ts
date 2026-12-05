@@ -1,4 +1,5 @@
 import type { Prisma, PrismaClient } from "@/generated/prisma/client";
+import { exigirEscrita } from "@/lib/demo";
 import { registrarAuditoria } from "@/lib/auditoria";
 import { pode } from "@/lib/permissoes";
 import type { UsuarioSessao } from "@/lib/sessao";
@@ -29,6 +30,8 @@ export async function obterPeca(db: PrismaClient, usuario: Usuario, id: string) 
 }
 
 export async function criarPeca(db: PrismaClient, usuario: Usuario, entrada: Partial<EntradaItemCatalogo>): Promise<ResultadoAcao> {
+  const demo = exigirEscrita();
+  if (demo) return demo;
   const validacao = validarItemCatalogo(entrada);
   if (!validacao.ok) return recusa(MSG, validacao.campos);
   if (!pode(usuario, "criar", "peca")) return semPermissao();
@@ -48,6 +51,8 @@ export async function criarPeca(db: PrismaClient, usuario: Usuario, entrada: Par
 }
 
 export async function editarPeca(db: PrismaClient, usuario: Usuario, id: string, entrada: Partial<EntradaItemCatalogo>): Promise<ResultadoAcao> {
+  const demo = exigirEscrita();
+  if (demo) return demo;
   const validacao = validarItemCatalogo(entrada);
   if (!validacao.ok) return recusa(MSG, validacao.campos);
   if (!pode(usuario, "editar", "peca")) return semPermissao();
@@ -68,6 +73,8 @@ export async function editarPeca(db: PrismaClient, usuario: Usuario, id: string,
 }
 
 export async function alterarSituacaoPeca(db: PrismaClient, usuario: Usuario, id: string, acao: "desativar" | "reativar"): Promise<ResultadoAcao> {
+  const demo = exigirEscrita();
+  if (demo) return demo;
   if (!pode(usuario, acao === "desativar" ? "desativar" : "editar", "peca")) return semPermissao();
   return db.$transaction(async (tx) => {
     const atual = await tx.peca.findUnique({ where: { id } });
