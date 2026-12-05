@@ -60,7 +60,7 @@ As imagens e o GIF são gerados do app real por `npm run capturas` (ver [Captura
 
 ## Demonstração
 
-<!-- link-demo -->
+**Acesse:** [gestao-frotas-manutencao.vercel.app](https://gestao-frotas-manutencao.vercel.app) <!-- link-demo -->
 
 A demonstração publicada é **somente leitura**: abre com os dados fictícios do seed, deixa escolher o perfil em "entrar como" e navegar por todas as telas, mas recusa qualquer escrita no servidor com a mensagem "Esta é uma demonstração somente leitura." Nada é gravado, e o banco volta ao seed a cada instância. Para testar o fluxo completo (criar, orçar, aprovar), rode o projeto localmente (próxima seção).
 
