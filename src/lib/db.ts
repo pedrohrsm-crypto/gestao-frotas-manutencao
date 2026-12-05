@@ -20,14 +20,20 @@ function criarCliente(url: string): PrismaClient {
  * Modo demo: o sistema de arquivos da hospedagem é só leitura (exceto `/tmp`), então o seed
  * é copiado para o diretório temporário e o banco é aberto de lá. Cada instância volta ao seed.
  */
-export function prepararBancoDemo(origemRelativa = process.env.DEMO_BANCO_ORIGEM ?? BANCO_DEMO_PADRAO): string {
-  const origem = path.resolve(process.cwd(), origemRelativa);
-  if (!existsSync(origem)) {
+export function prepararBancoDemo(
+  origemRelativa = process.env.DEMO_BANCO_ORIGEM ?? BANCO_DEMO_PADRAO,
+  destino = path.join(os.tmpdir(), "frota-demo.db"),
+): string {
+  // turbopackIgnore: sem isso o tracer rastreia o projeto inteiro; o demo.db entra por outputFileTracingIncludes.
+  const origem = path.resolve(/*turbopackIgnore: true*/ process.cwd(), origemRelativa);
+  if (!existsSync(/*turbopackIgnore: true*/ origem)) {
     throw new Error(`Banco de demonstração não encontrado em ${origem}. Rode \`npm run build:demo\`.`);
   }
-  const destino = path.join(os.tmpdir(), "frota-demo.db");
-  if (!existsSync(destino) || statSync(origem).mtimeMs > statSync(destino).mtimeMs) {
-    copyFileSync(origem, destino);
+  if (
+    !existsSync(/*turbopackIgnore: true*/ destino) ||
+    statSync(/*turbopackIgnore: true*/ origem).mtimeMs > statSync(/*turbopackIgnore: true*/ destino).mtimeMs
+  ) {
+    copyFileSync(/*turbopackIgnore: true*/ origem, /*turbopackIgnore: true*/ destino);
   }
   return `file:${destino}`;
 }

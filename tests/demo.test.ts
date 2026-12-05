@@ -11,6 +11,7 @@ import { alterarSituacaoOficina, criarOficina, editarOficina } from "@/lib/cadas
 import { alterarSituacaoPeca, criarPeca, editarPeca } from "@/lib/cadastros/pecas";
 import { alterarSituacaoServico, criarServico, editarServico } from "@/lib/cadastros/servicos";
 import { alterarSituacaoVeiculo, criarVeiculo, editarVeiculo } from "@/lib/cadastros/veiculos";
+import { validarItemCatalogo, validarOficina, validarVeiculo } from "@/lib/cadastros/validacao";
 import { exigirEscrita, MENSAGEM_DEMO, modoDemo } from "@/lib/demo";
 import { prepararBancoDemo } from "@/lib/db";
 import {
@@ -102,22 +103,26 @@ describe("modo demo ligado: nenhuma escrita de domínio passa", () => {
 
     vi.stubEnv("DEMO_SOMENTE_LEITURA", "1");
 
-    const veiculoNovo = { placa: "DEM0A00", modelo: "Teste", marca: "Teste", ano: 2024, tipo: "CARRO", quilometragem: 10, unidadeId: veiculo.unidadeId };
-    somenteLeitura(await criarVeiculo(db, admin, veiculoNovo as never));
-    somenteLeitura(await editarVeiculo(db, admin, veiculo.id, veiculoNovo as never));
+    // As entradas são válidas de propósito: a recusa tem de vir da guarda, não da validação.
+    const veiculoNovo = { placa: "DEM0A00", modelo: "Teste", marca: "Teste", ano: "2024", tipo: "CARRO", quilometragem: "10", unidadeId: veiculo.unidadeId };
+    expect(validarVeiculo(veiculoNovo).ok).toBe(true);
+    somenteLeitura(await criarVeiculo(db, admin, veiculoNovo));
+    somenteLeitura(await editarVeiculo(db, admin, veiculo.id, veiculoNovo));
     somenteLeitura(await alterarSituacaoVeiculo(db, admin, veiculo.id, "desativar"));
 
     const oficinaNova = { nome: "Oficina Demo", cnpj: "00.000.000/0001-00", cidade: "Cidade", telefone: "(00) 0000-0000" };
-    somenteLeitura(await criarOficina(db, admin, oficinaNova as never));
-    somenteLeitura(await editarOficina(db, admin, oficinaSeed.id, oficinaNova as never));
+    expect(validarOficina(oficinaNova).ok).toBe(true);
+    somenteLeitura(await criarOficina(db, admin, oficinaNova));
+    somenteLeitura(await editarOficina(db, admin, oficinaSeed.id, oficinaNova));
     somenteLeitura(await alterarSituacaoOficina(db, admin, oficinaSeed.id, "desativar"));
 
-    const item = { codigo: "DEM-1", nome: "Item demo", precoCentavos: "1000" };
-    somenteLeitura(await criarPeca(db, admin, item as never));
-    somenteLeitura(await editarPeca(db, admin, peca.id, item as never));
+    const item = { codigo: "DEM-1", nome: "Item demo", preco: "10,00" };
+    expect(validarItemCatalogo(item).ok).toBe(true);
+    somenteLeitura(await criarPeca(db, admin, item));
+    somenteLeitura(await editarPeca(db, admin, peca.id, item));
     somenteLeitura(await alterarSituacaoPeca(db, admin, peca.id, "desativar"));
-    somenteLeitura(await criarServico(db, admin, item as never));
-    somenteLeitura(await editarServico(db, admin, servico.id, item as never));
+    somenteLeitura(await criarServico(db, admin, item));
+    somenteLeitura(await editarServico(db, admin, servico.id, item));
     somenteLeitura(await alterarSituacaoServico(db, admin, servico.id, "desativar"));
 
     somenteLeitura(await solicitarManutencao(db, motorista, { veiculoId: veiculo.id, descricao: "Barulho no freio dianteiro.", prioridade: "ALTA" }));
@@ -156,12 +161,11 @@ describe("banco da demonstração", () => {
     const pasta = mkdtempSync(path.join(os.tmpdir(), "frota-teste-demo-"));
     const origem = path.join(pasta, "origem.db");
     writeFileSync(origem, "seed");
-    const url = prepararBancoDemo(origem);
-    const destino = path.join(os.tmpdir(), "frota-demo.db");
+    const destino = path.join(pasta, "copia.db");
+    const url = prepararBancoDemo(origem, destino);
     expect(url).toBe(`file:${destino}`);
     expect(existsSync(destino)).toBe(true);
     rmSync(pasta, { recursive: true, force: true });
-    rmSync(destino, { force: true });
   });
 
   it("falha com mensagem clara quando o seed não está no bundle", () => {

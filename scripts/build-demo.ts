@@ -14,6 +14,7 @@ delete envBase.DEMO_SOMENTE_LEITURA;
 
 execFileSync("npx", ["tsx", "scripts/db-setup.ts"], {
   stdio: "inherit",
-  env: { ...envBase, DATABASE_URL: "file:./prisma/demo.db" },
+  // "0" (e não ausente) para o `dotenv/config` do seed não religar o modo a partir de um `.env` local.
+  env: { ...envBase, DATABASE_URL: "file:./prisma/demo.db", DEMO_SOMENTE_LEITURA: "0" },
 });
 execFileSync("npx", ["next", "build"], { stdio: "inherit", env: process.env });
