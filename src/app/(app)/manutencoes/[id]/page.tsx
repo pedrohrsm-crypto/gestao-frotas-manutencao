@@ -175,43 +175,53 @@ export default async function PaginaDetalhe({ params }: { params: Promise<{ id: 
         <div className={estilos.secao}>
           <h2>{rotuloOrcamentos}</h2>
           {m.orcamentos.length > 1 && escolhidoId ? (
-            <p className="texto-suave">Compare os orçamentos lado a lado. O escolhido leva a borda de destaque e o selo ESCOLHIDO.</p>
+            <p className="texto-suave">Compare os resumos lado a lado; os itens de cada orçamento vêm abaixo. O escolhido leva a borda de destaque e o selo ESCOLHIDO.</p>
           ) : null}
           {m.orcamentos.length === 0 ? (
             <p className={estilos.vazio}>
               {ehOficina ? "Sua oficina ainda não enviou orçamento." : "Nenhum orçamento recebido ainda."}
             </p>
           ) : (
-            <div className={estilos.comparacao}>
-            {m.orcamentos.map((o) => (
-              <article
-                key={o.id}
-                className={`cartao ${estilos.orcamento} ${o.id === escolhidoId ? estilos.escolhido : ""}`}
-                aria-label={`Orçamento de ${o.oficina.nome}`}
-              >
-                <div className={estilos.orcamentoTopo}>
-                  <h3>{o.oficina.nome}</h3>
-                  {o.id === escolhidoId ? <span className="selo selo--exec">Escolhido</span> : null}
-                  <SeloEstado tipo="orcamento" estado={o.estado} />
-                </div>
-                <p className={estilos.orcamentoTotal}>{moeda(o.totalCentavos)}</p>
-                <p className="texto-suave">
-                  Prazo: {o.prazoDias} {o.prazoDias === 1 ? "dia" : "dias"} · Enviado em {dataHora(o.criadoEm)}
-                  {o.observacao ? ` · ${o.observacao}` : ""}
-                </p>
-                <Tabela legenda="Itens do orçamento" colunas={colunasItens} linhas={o.itens} chaveDaLinha={(i) => i.id} />
-                {pode("aprovar") && o.estado === "ENVIADO" ? (
-                  <FormAcao
-                    acao={aprovar}
-                    manutencaoId={m.id}
-                    rotulo={`Aprovar orçamento de ${o.oficina.nome}`}
-                    ocultos={{ orcamentoId: o.id }}
-                    comentario={{ modo: "opcional", rotulo: "Justificativa" }}
-                  />
-                ) : null}
-              </article>
-            ))}
-            </div>
+            <>
+              <div className={estilos.comparacao}>
+                {m.orcamentos.map((o) => (
+                  <article
+                    key={o.id}
+                    className={`cartao ${estilos.orcamento} ${o.id === escolhidoId ? estilos.escolhido : ""}`}
+                    aria-label={`Orçamento de ${o.oficina.nome}`}
+                  >
+                    <div className={estilos.orcamentoTopo}>
+                      <h3>{o.oficina.nome}</h3>
+                      {o.id === escolhidoId ? <span className="selo selo--exec">Escolhido</span> : null}
+                      <SeloEstado tipo="orcamento" estado={o.estado} />
+                    </div>
+                    <p className={estilos.orcamentoTotal}>{moeda(o.totalCentavos)}</p>
+                    <p className="texto-suave">
+                      Prazo: {o.prazoDias} {o.prazoDias === 1 ? "dia" : "dias"} · Enviado em {dataHora(o.criadoEm)}
+                      {o.observacao ? ` · ${o.observacao}` : ""}
+                    </p>
+                    {pode("aprovar") && o.estado === "ENVIADO" ? (
+                      <FormAcao
+                        acao={aprovar}
+                        manutencaoId={m.id}
+                        rotulo={`Aprovar orçamento de ${o.oficina.nome}`}
+                        ocultos={{ orcamentoId: o.id }}
+                        comentario={{ modo: "opcional", rotulo: "Justificativa" }}
+                      />
+                    ) : null}
+                  </article>
+                ))}
+              </div>
+              {m.orcamentos.map((o) => (
+                <Tabela
+                  key={o.id}
+                  legenda={`Itens do orçamento · ${o.oficina.nome}`}
+                  colunas={colunasItens}
+                  linhas={o.itens}
+                  chaveDaLinha={(i) => i.id}
+                />
+              ))}
+            </>
           )}
         </div>
       ) : null}
