@@ -29,7 +29,7 @@ describe("guarda de contraste", () => {
 
   it("acusa token ausente em vez de passar em silêncio", () => {
     const { claro } = lerTemas();
-    const { "--cor-texto": _removido, ...semTexto } = claro;
+    const semTexto = Object.fromEntries(Object.entries(claro).filter(([nome]) => nome !== "--cor-texto"));
     expect(avaliar(semTexto).join("\n")).toContain("token ausente");
   });
 

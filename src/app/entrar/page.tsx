@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
 import { PERFIS, ROTULO_PERFIL } from "@/lib/permissoes";
+import { AlternadorTema } from "@/components/ui/AlternadorTema";
 import { FormEntrar, type GrupoParaEntrar } from "./FormEntrar";
 
 export const metadata: Metadata = { title: "Entrar" };
@@ -34,7 +35,10 @@ export default async function PaginaEntrar() {
 
   return (
     <main className="entrar">
-      <h1>Frota+ Manutenção</h1>
+      <div className="entrar__topo">
+        <h1>Frota+ Manutenção</h1>
+        <AlternadorTema />
+      </div>
       <p className="texto-suave">
         Demonstração com dados fictícios. Escolha com quem entrar — cada perfil vê uma parte diferente do sistema.
       </p>
