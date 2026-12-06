@@ -74,6 +74,8 @@ export const PARES: readonly Par[] = [
   { texto: "--cor-sucesso", fundo: "--cor-superficie", minimo: T, nota: "sucesso como texto" },
   { texto: "--cor-perigo", fundo: "--cor-superficie", minimo: T, nota: "erro como texto" },
   { texto: "--cor-perigo", fundo: "--cor-fundo", minimo: T, nota: "erro como texto na página" },
+  { texto: "--cor-perigo", fundo: "--cor-superficie-suave", minimo: T, nota: "antes riscado da auditoria" },
+  { texto: "--cor-sucesso", fundo: "--cor-superficie-suave", minimo: T, nota: "depois da auditoria" },
   { texto: "--cor-atencao-texto", fundo: "--cor-superficie", minimo: T, nota: "atenção como texto" },
   { texto: "--cor-texto-sobre-perigo", fundo: "--cor-perigo", minimo: T, nota: "botão destrutivo" },
   { texto: "--chip-ok-texto", fundo: "--chip-ok-fundo", minimo: T, nota: "chip aprovada/concluída" },

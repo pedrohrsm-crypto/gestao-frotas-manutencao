@@ -39,3 +39,26 @@
 .relatorio {
   min-width: 0;
 }
+
+/* Número-herói: o total do período em display (guia: 3,5rem / 1,0, Barlow Condensed 700). */
+.heroi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--espaco-2) var(--espaco-4);
+}
+
+.heroiNumero {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--cor-primaria);
+  font-variant-numeric: tabular-nums;
+}
+
+.heroiTexto {
+  margin: 0;
+  color: var(--cor-texto-suave);
+}

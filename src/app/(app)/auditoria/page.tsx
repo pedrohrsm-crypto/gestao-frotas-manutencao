@@ -50,7 +50,7 @@ export default async function Pagina({ searchParams }: { searchParams: Parametro
     { chave: "quando", titulo: "Quando", celula: (r) => dataHora(r.criadoEm) },
     { chave: "usuario", titulo: "Usuário", celula: (r) => r.usuario.nome },
     { chave: "acao", titulo: "Ação", celula: (r) => ROTULO_ACAO[r.acao] },
-    { chave: "entidade", titulo: "Entidade", celula: (r) => `${r.entidade} · ${r.entidadeId}` },
+    { chave: "entidade", titulo: "Entidade", celula: (r) => <span><span className="mono">{r.entidade}</span> · <span className="mono mono-literal">{r.entidadeId}</span></span> },
     {
       chave: "detalhe",
       titulo: "Detalhe",

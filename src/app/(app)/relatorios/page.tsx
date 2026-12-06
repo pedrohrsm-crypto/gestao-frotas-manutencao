@@ -67,10 +67,15 @@ export default async function Pagina({ searchParams }: { searchParams: Parametro
         </p>
       ) : (
         <>
-          <p className="texto-suave">
-            {usuario.perfil === "GESTOR" ? "Dados da sua unidade. " : ""}
-            {manutencoes.length} {manutencoes.length === 1 ? "manutenção aberta" : "manutenções abertas"} no período.
-          </p>
+          <div className={`cartao ${estilos.heroi}`}>
+            <p className={estilos.heroiNumero} aria-hidden="true">
+              {manutencoes.length}
+            </p>
+            <p className={estilos.heroiTexto}>
+              {usuario.perfil === "GESTOR" ? "Dados da sua unidade. " : ""}
+              {manutencoes.length} {manutencoes.length === 1 ? "manutenção aberta" : "manutenções abertas"} no período.
+            </p>
+          </div>
           {IDS_RELATORIO.map((id) => {
             const relatorio = montarRelatorio(id, manutencoes, "tela");
             const colunas: Coluna<string[]>[] = relatorio.cabecalho.map((titulo, i) => ({

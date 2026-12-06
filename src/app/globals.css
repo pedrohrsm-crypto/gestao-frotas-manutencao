@@ -234,9 +234,24 @@ small,
   line-height: 1.45;
 }
 
-.mono,
 code {
   font-family: var(--fonte-mono);
+}
+
+/* IDs, placas e códigos: o padrão do rótulo mono do guia, sem quebra no meio (ex.: "PC-001"). */
+.mono {
+  font-family: var(--fonte-mono);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* Ids reais (cuid) exibidos como são, sem caixa-alta. */
+.mono-literal {
+  text-transform: none;
 }
 
 .rotulo-mono {

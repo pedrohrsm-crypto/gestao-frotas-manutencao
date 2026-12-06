@@ -11,6 +11,7 @@ import { SemPermissao } from "@/components/ui/EmConstrucao";
 import { Filtros } from "@/components/ui/Filtros";
 import { ESTADOS_MANUTENCAO, SeloEstado } from "@/components/ui/SeloEstado";
 import { Tabela, type Coluna } from "@/components/ui/Tabela";
+import { numeroDaOS } from "./numero-os";
 import { ROTULO_PRIORIDADE, SeloPrioridade } from "./SeloPrioridade";
 import estilos from "./manutencoes.module.css";
 import type { EstadoManutencao, Prioridade } from "@/generated/prisma/enums";
@@ -53,12 +54,21 @@ export default async function Pagina({ searchParams }: { searchParams: Parametro
   type Linha = (typeof manutencoes)[number];
   const colunas: readonly Coluna<Linha>[] = [
     {
+      chave: "os",
+      titulo: "OS",
+      celula: (m) => (
+        <Link href={`/manutencoes/${m.id}`} className="mono">
+          {numeroDaOS(m.id)}
+        </Link>
+      ),
+    },
+    {
       chave: "veiculo",
       titulo: "Veículo",
       celula: (m) => (
-        <Link href={`/manutencoes/${m.id}`}>
-          {placa(m.veiculo.placa)} · {m.veiculo.modelo}
-        </Link>
+        <span>
+          <span className="mono">{placa(m.veiculo.placa)}</span> · {m.veiculo.modelo}
+        </span>
       ),
     },
     { chave: "descricao", titulo: "Descrição", celula: (m) => m.descricao },
