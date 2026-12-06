@@ -249,6 +249,11 @@ code {
   white-space: nowrap;
 }
 
+/* Ids reais (cuid) exibidos como são, sem caixa-alta. */
+.mono-literal {
+  text-transform: none;
+}
+
 .rotulo-mono {
   font-family: var(--fonte-mono);
   font-weight: 500;

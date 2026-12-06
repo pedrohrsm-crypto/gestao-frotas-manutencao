@@ -34,7 +34,13 @@ const colunasItens: readonly Coluna<ItemDoOrcamento>[] = [
     titulo: "Item",
     celula: (i) => {
       const ref = i.peca ?? i.servico;
-      return ref ? `${ref.codigo} · ${ref.nome}` : "—";
+      return ref ? (
+        <>
+          <span className="mono">{ref.codigo}</span> · {ref.nome}
+        </>
+      ) : (
+        "—"
+      );
     },
   },
   { chave: "tipo", titulo: "Tipo", celula: (i) => (i.tipo === "PECA" ? "Peça" : "Serviço") },
@@ -63,8 +69,8 @@ export default async function PaginaDetalhe({ params }: { params: Promise<{ id: 
     m.estado === "CANCELADA"
       ? [...m.eventos].reverse().map((e) => e.de).find((e): e is EstadoDaLinha => e !== null && (NOS_DA_LINHA as readonly string[]).includes(e))
       : undefined;
-  // O orçamento escolhido: o aprovado (a regra de qual vale mora em src/lib; aqui só se destaca).
-  const escolhidoId = m.orcamentos.find((o) => o.estado === "APROVADO")?.id;
+  // O orçamento escolhido vem do próprio registro da manutenção (só se destaca aqui).
+  const escolhidoId = m.orcamentoAprovadoId;
 
   return (
     <section className="pilha">
@@ -168,7 +174,7 @@ export default async function PaginaDetalhe({ params }: { params: Promise<{ id: 
       {mostraOrcamentos ? (
         <div className={estilos.secao}>
           <h2>{rotuloOrcamentos}</h2>
-          {m.orcamentos.length > 1 ? (
+          {m.orcamentos.length > 1 && escolhidoId ? (
             <p className="texto-suave">Compare os orçamentos lado a lado. O escolhido leva a borda de destaque e o selo ESCOLHIDO.</p>
           ) : null}
           {m.orcamentos.length === 0 ? (
