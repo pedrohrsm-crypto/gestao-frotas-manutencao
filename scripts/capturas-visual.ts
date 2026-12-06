@@ -26,9 +26,26 @@ const TELAS = [
   { nome: "oficina-novo", caminho: "/oficinas/novo", usuario: "Ana Ribeiro (Administrador)" },
   { nome: "pecas", caminho: "/pecas", usuario: "Beatriz Lima (Gestor de frota)" },
   { nome: "servicos", caminho: "/servicos", usuario: "Beatriz Lima (Gestor de frota)" },
+  { nome: "manutencoes", caminho: "/manutencoes", usuario: "Beatriz Lima (Gestor de frota)" },
+  { nome: "manutencao-nova", caminho: "/manutencoes/nova", usuario: "Beatriz Lima (Gestor de frota)" },
+  { nome: "manutencao-ficha-comparacao", caminho: "/manutencoes/man-05", usuario: "Beatriz Lima (Gestor de frota)", completa: true },
+  { nome: "manutencao-ficha-escolhido", caminho: "/manutencoes/man-07", usuario: "Daniela Prado (Gestor de frota)", completa: true },
+  { nome: "relatorios", caminho: "/relatorios", usuario: "Beatriz Lima (Gestor de frota)" },
+  { nome: "auditoria", caminho: "/auditoria", usuario: "Ana Ribeiro (Administrador)" },
+  { nome: "auditoria-detalhe", caminho: "/auditoria", clicar: "Ver antes e depois", usuario: "Ana Ribeiro (Administrador)", completa: true },
 ] as const;
 
-type Tela = { nome: string; caminho: string; usuario: string | null; abrir?: string; sufixoDeCaminho?: string };
+type Tela = {
+  nome: string;
+  caminho: string;
+  usuario: string | null;
+  abrir?: string;
+  sufixoDeCaminho?: string;
+  /** Link a clicar na tela aberta (abre o detalhe). */
+  clicar?: string;
+  /** Captura a página inteira, não só a primeira dobra. */
+  completa?: boolean;
+};
 
 async function main() {
   mkdirSync(SAIDA, { recursive: true });
@@ -58,6 +75,10 @@ async function main() {
             await page.waitForURL(/\/veiculos\/[^/]+$/);
             if (tela.sufixoDeCaminho) await page.goto(`${new URL(page.url()).pathname}${tela.sufixoDeCaminho}`);
           }
+          if (tela.clicar) {
+            await page.getByRole("link", { name: tela.clicar }).first().click();
+            await page.waitForURL(/\/auditoria\/[^/]+$/);
+          }
           await page.addStyleTag({
             content: `${ESCONDER_INDICADOR}${ESCALA_FONTE ? " html { font-size: 140% !important; }" : ""}`,
           });
@@ -65,7 +86,7 @@ async function main() {
           const cabe = await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
           if (!cabe) throw new Error(`${tela.nome} ${tema} ${largura}px: rolagem horizontal`);
           const sufixo = ESCALA_FONTE ? "-140" : "";
-          await page.screenshot({ path: path.join(SAIDA, `${tela.nome}-${tema}-${largura}${sufixo}.png`), fullPage: false });
+          await page.screenshot({ path: path.join(SAIDA, `${tela.nome}-${tema}-${largura}${sufixo}.png`), fullPage: tela.completa === true });
           if (tela.usuario) await page.context().clearCookies();
         }
         await contexto.close();
