@@ -8,19 +8,24 @@ export type Coluna<T> = {
   alinhamento?: "esquerda" | "direita";
 };
 
-export type TabelaProps<T> = {
-  legenda: string;
+type NomeDaTabela =
+  /** Legenda da tabela (`caption`). */
+  | { legenda: string; rotuloPor?: never }
+  /** Id de um título renderizado antes da tabela; vira o nome acessível (`aria-labelledby`) no lugar da legenda. */
+  | { rotuloPor: string; legenda?: never };
+
+export type TabelaProps<T> = NomeDaTabela & {
   colunas: readonly Coluna<T>[];
   linhas: readonly T[];
   chaveDaLinha: (linha: T) => string;
   vazio?: string;
 };
 
-export function Tabela<T>({ legenda, colunas, linhas, chaveDaLinha, vazio = "Nenhum registro encontrado." }: TabelaProps<T>) {
+export function Tabela<T>({ legenda, rotuloPor, colunas, linhas, chaveDaLinha, vazio = "Nenhum registro encontrado." }: TabelaProps<T>) {
   return (
     <div className="tabela-rolagem">
-      <table className="tabela">
-        <caption>{legenda}</caption>
+      <table className="tabela" aria-labelledby={rotuloPor}>
+        {rotuloPor ? null : <caption>{legenda}</caption>}
         <thead>
           <tr>
             {colunas.map((coluna) => (

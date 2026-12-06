@@ -60,6 +60,17 @@
   margin: 0;
 }
 
+/* Título dos itens de um orçamento + tabela: min-width 0 mantém a rolagem da tabela dentro do contêiner (360 px). */
+.itensOrcamento {
+  display: grid;
+  gap: var(--espaco-2);
+  min-width: 0;
+}
+
+.itensOrcamento h3 {
+  margin: 0;
+}
+
 .acoes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
