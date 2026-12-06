@@ -43,3 +43,23 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* Antes riscado em ferrugem, depois em verde; o rótulo textual acompanha a cor (guia). */
+.antes {
+  color: var(--cor-perigo);
+  text-decoration: line-through;
+}
+
+.depois {
+  color: var(--cor-sucesso);
+}
+
+.rotuloAntes {
+  margin: 0 0 var(--espaco-2);
+  color: var(--cor-perigo);
+}
+
+.rotuloDepois {
+  margin: 0 0 var(--espaco-2);
+  color: var(--cor-sucesso);
+}

@@ -12,6 +12,22 @@
   margin: 0;
 }
 
+.numeroOS {
+  margin: 0 0 var(--espaco-1);
+  color: var(--cor-texto-suave);
+}
+
+.comparacao {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--espaco-4);
+  align-items: start;
+}
+
+.escolhido {
+  border: 0.125rem solid var(--cor-primaria);
+}
+
 .resumo {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
@@ -68,7 +84,10 @@
 }
 
 .orcamentoTotal {
-  font-size: 1.25rem;
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: 2rem;
+  line-height: 1.15;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }

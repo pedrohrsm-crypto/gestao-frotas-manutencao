@@ -52,11 +52,13 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
       <div className={estilos.comparacao}>
         <section className="cartao" aria-labelledby="antes-titulo">
           <h2 id="antes-titulo">Antes</h2>
-          {antes === null ? <p className="texto-suave">Sem valor anterior (registro novo).</p> : <pre className={estilos.json}>{antes}</pre>}
+          <p className={`mono ${estilos.rotuloAntes}`}>Valor anterior (riscado)</p>
+          {antes === null ? <p className="texto-suave">Sem valor anterior (registro novo).</p> : <pre className={`${estilos.json} ${estilos.antes}`}>{antes}</pre>}
         </section>
         <section className="cartao" aria-labelledby="depois-titulo">
           <h2 id="depois-titulo">Depois</h2>
-          {depois === null ? <p className="texto-suave">Sem valor posterior.</p> : <pre className={estilos.json}>{depois}</pre>}
+          <p className={`mono ${estilos.rotuloDepois}`}>Valor novo</p>
+          {depois === null ? <p className="texto-suave">Sem valor posterior.</p> : <pre className={`${estilos.json} ${estilos.depois}`}>{depois}</pre>}
         </section>
       </div>
       <div className="filtros__acoes">
