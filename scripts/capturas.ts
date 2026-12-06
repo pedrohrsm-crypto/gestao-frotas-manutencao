@@ -60,6 +60,8 @@ async function entrarComo(page: Page, nome: string, perfil: string) {
 
 async function foto(page: Page, arquivo: string) {
   await page.waitForLoadState("networkidle");
+  // O topo e a navegação são sticky: sem voltar ao topo, o preenchimento de campos deixa a rolagem no meio da imagem.
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: path.join(SAIDA, arquivo), fullPage: true, style: ESCONDER_INDICADOR });
   console.log(`  ${arquivo}`);
 }
@@ -126,6 +128,9 @@ async function quadrosDoFluxo(page: Page, pasta: string): Promise<number> {
   let n = 0;
   const quadro = async () => {
     await page.waitForLoadState("networkidle");
+    // Sem botão em "Enviando...": o quadro mostra o estado final da ação, não o pendente.
+    await expect(page.getByRole("button", { name: /Enviando/ })).toHaveCount(0, T);
+    await page.evaluate(() => window.scrollTo(0, 0));
     n += 1;
     await page.screenshot({ path: path.join(pasta, `q${String(n).padStart(2, "0")}.png`), style: ESCONDER_INDICADOR });
   };
