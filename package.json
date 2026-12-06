@@ -18,6 +18,7 @@
     "db:setup": "tsx scripts/db-setup.ts",
     "db:seed": "tsx prisma/seed.ts",
     "capturas": "tsx scripts/capturas.ts",
+    "capturas:visual": "tsx scripts/capturas-visual.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {

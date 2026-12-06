@@ -285,7 +285,7 @@ code {
 
 .topo__barra {
   min-height: var(--altura-topo);
-  padding: 0 var(--espaco-4);
+  padding: var(--espaco-2) var(--espaco-4);
   display: flex;
   align-items: center;
   gap: var(--espaco-3);
@@ -293,6 +293,7 @@ code {
 
 .topo__espaco {
   flex: 1;
+  min-width: 0;
 }
 
 .marca {
@@ -302,7 +303,8 @@ code {
   line-height: 1.2;
   color: var(--cor-topo-texto);
   text-decoration: none;
-  white-space: nowrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .chip-contexto {
@@ -329,6 +331,7 @@ code {
 }
 
 .botao-icone {
+  flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -570,6 +573,7 @@ code {
 
 .pilha {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--espaco-4);
 }
 
