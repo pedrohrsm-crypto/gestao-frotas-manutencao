@@ -8,11 +8,13 @@ export type Coluna<T> = {
   alinhamento?: "esquerda" | "direita";
 };
 
-export type TabelaProps<T> = {
-  /** Legenda da tabela (`caption`). Em `rotuloPor`, o nome vem de um título fora da área de rolagem. */
-  legenda?: string;
+type NomeDaTabela =
+  /** Legenda da tabela (`caption`). */
+  | { legenda: string; rotuloPor?: never }
   /** Id de um título renderizado antes da tabela; vira o nome acessível (`aria-labelledby`) no lugar da legenda. */
-  rotuloPor?: string;
+  | { rotuloPor: string; legenda?: never };
+
+export type TabelaProps<T> = NomeDaTabela & {
   colunas: readonly Coluna<T>[];
   linhas: readonly T[];
   chaveDaLinha: (linha: T) => string;
