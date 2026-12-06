@@ -6,11 +6,12 @@ import { pode, podeAlgum } from "@/lib/permissoes";
 import { prisma } from "@/lib/db";
 import { listarVeiculos, unidadesDoPerfil } from "@/lib/cadastros/veiculos";
 import { ESTADOS_VEICULO, ROTULO_ESTADO_VEICULO, ROTULO_TIPO_VEICULO, parametro } from "@/lib/cadastros/opcoes";
-import { placa, quilometragem } from "@/lib/formato";
+import { quilometragem } from "@/lib/formato";
 import { SemPermissao } from "@/components/ui/EmConstrucao";
 import { SeloEstado } from "@/components/ui/SeloEstado";
 import { Tabela } from "@/components/ui/Tabela";
 import { FiltrosLista } from "@/components/cadastros/FiltrosLista";
+import { Placa } from "@/components/cadastros/Placa";
 
 const SECAO = secao("/veiculos");
 
@@ -57,7 +58,7 @@ export default async function Pagina({ searchParams }: Parametros) {
         chaveDaLinha={(v) => v.id}
         vazio="Nenhum veículo encontrado com esses filtros."
         colunas={[
-          { chave: "placa", titulo: "Placa", celula: (v) => <Link href={`/veiculos/${v.id}`}>{placa(v.placa)}</Link> },
+          { chave: "placa", titulo: "Placa", celula: (v) => <Link href={`/veiculos/${v.id}`}><Placa valor={v.placa} /></Link> },
           { chave: "modelo", titulo: "Modelo", celula: (v) => `${v.marca} ${v.modelo} (${v.ano})` },
           { chave: "tipo", titulo: "Tipo", celula: (v) => ROTULO_TIPO_VEICULO[v.tipo] },
           { chave: "unidade", titulo: "Unidade", celula: (v) => v.unidade.nome },
