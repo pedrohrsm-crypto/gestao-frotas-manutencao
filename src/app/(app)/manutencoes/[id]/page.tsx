@@ -175,7 +175,7 @@ export default async function PaginaDetalhe({ params }: { params: Promise<{ id: 
         <div className={estilos.secao}>
           <h2>{rotuloOrcamentos}</h2>
           {m.orcamentos.length > 1 && escolhidoId ? (
-            <p className="texto-suave">Compare os resumos lado a lado; os itens de cada orçamento vêm abaixo. O escolhido leva a borda de destaque e o selo ESCOLHIDO.</p>
+            <p className="texto-suave">Compare os resumos; os itens de cada orçamento vêm abaixo.</p>
           ) : null}
           {m.orcamentos.length === 0 ? (
             <p className={estilos.vazio}>
@@ -213,13 +213,15 @@ export default async function PaginaDetalhe({ params }: { params: Promise<{ id: 
                 ))}
               </div>
               {m.orcamentos.map((o) => (
-                <Tabela
-                  key={o.id}
-                  legenda={`Itens do orçamento · ${o.oficina.nome}`}
-                  colunas={colunasItens}
-                  linhas={o.itens}
-                  chaveDaLinha={(i) => i.id}
-                />
+                <div key={o.id} className={estilos.itensOrcamento}>
+                  <h3 id={`itens-${o.id}`}>{`Itens do orçamento · ${o.oficina.nome}`}</h3>
+                  <Tabela
+                    rotuloPor={`itens-${o.id}`}
+                    colunas={colunasItens}
+                    linhas={o.itens}
+                    chaveDaLinha={(i) => i.id}
+                  />
+                </div>
               ))}
             </>
           )}
