@@ -4,9 +4,9 @@ import { acessoALeitura } from "@/lib/acesso";
 import { pode } from "@/lib/permissoes";
 import { prisma } from "@/lib/db";
 import { obterVeiculo, unidadesDoPerfil } from "@/lib/cadastros/veiculos";
-import { placa } from "@/lib/formato";
 import { SemPermissao } from "@/components/ui/EmConstrucao";
 import { FormularioCadastro } from "@/components/cadastros/FormularioCadastro";
+import { Placa } from "@/components/cadastros/Placa";
 import { camposDoVeiculo } from "../../campos";
 import { salvarVeiculo } from "../../acoes";
 
@@ -24,7 +24,9 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
 
   return (
     <section className="pilha">
-      <h1>Editar veículo {placa(veiculo.placa)}</h1>
+      <h1>
+        Editar veículo <Placa valor={veiculo.placa} grande />
+      </h1>
       <FormularioCadastro
         campos={camposDoVeiculo(unidades, {
           placa: veiculo.placa,

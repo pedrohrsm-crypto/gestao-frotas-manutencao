@@ -304,7 +304,13 @@ code {
   color: var(--cor-topo-texto);
   text-decoration: none;
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 39.99rem) {
+  .marca {
+    font-size: 1.25rem;
+  }
 }
 
 .chip-contexto {
@@ -493,6 +499,13 @@ code {
     display: grid;
     grid-template-columns: var(--largura-lateral) minmax(0, 1fr);
     align-items: start;
+    /* a coluna lateral acompanha a página inteira; a barra sticky fica por cima */
+    background: linear-gradient(
+      to right,
+      var(--cor-superficie) calc(var(--largura-lateral) - var(--borda-fina)),
+      var(--cor-borda) 0 var(--largura-lateral),
+      transparent 0
+    );
   }
 
   .navegacao {

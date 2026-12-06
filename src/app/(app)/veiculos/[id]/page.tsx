@@ -6,10 +6,12 @@ import { pode } from "@/lib/permissoes";
 import { prisma } from "@/lib/db";
 import { obterVeiculo } from "@/lib/cadastros/veiculos";
 import { ROTULO_TIPO_VEICULO } from "@/lib/cadastros/opcoes";
-import { placa, quilometragem } from "@/lib/formato";
+import { quilometragem } from "@/lib/formato";
 import { SemPermissao } from "@/components/ui/EmConstrucao";
 import { SeloEstado } from "@/components/ui/SeloEstado";
 import { BotaoAcao } from "@/components/cadastros/BotaoAcao";
+import { FichaVeiculo } from "@/components/cadastros/FichaVeiculo";
+import { Placa } from "@/components/cadastros/Placa";
 import { mudarSituacaoVeiculo } from "../acoes";
 import { HistoricoDeManutencoes } from "./historico";
 
@@ -26,31 +28,18 @@ export default async function Pagina({ params }: { params: Promise<{ id: string 
 
   return (
     <section className="pilha">
-      <h1>Veículo {placa(veiculo.placa)}</h1>
-      <div className="cartao">
-        <dl className="pilha">
-          <div>
-            <dt className="texto-suave">Veículo</dt>
-            <dd>
-              {veiculo.marca} {veiculo.modelo} ({veiculo.ano}) · {ROTULO_TIPO_VEICULO[veiculo.tipo]}
-            </dd>
-          </div>
-          <div>
-            <dt className="texto-suave">Unidade</dt>
-            <dd>{veiculo.unidade.nome}</dd>
-          </div>
-          <div>
-            <dt className="texto-suave">Quilometragem</dt>
-            <dd>{quilometragem(veiculo.quilometragem)}</dd>
-          </div>
-          <div>
-            <dt className="texto-suave">Estado</dt>
-            <dd>
-              <SeloEstado tipo="veiculo" estado={veiculo.estado} />
-            </dd>
-          </div>
-        </dl>
-      </div>
+      <h1>
+        Veículo <Placa valor={veiculo.placa} grande />
+      </h1>
+      <FichaVeiculo
+        placa={veiculo.placa}
+        estado={<SeloEstado tipo="veiculo" estado={veiculo.estado} />}
+        itens={[
+          { rotulo: "Veículo", valor: `${veiculo.marca} ${veiculo.modelo} (${veiculo.ano}) · ${ROTULO_TIPO_VEICULO[veiculo.tipo]}` },
+          { rotulo: "Unidade", valor: veiculo.unidade.nome },
+          { rotulo: "Quilometragem", valor: quilometragem(veiculo.quilometragem) },
+        ]}
+      />
       <div className="filtros__acoes">
         {pode(usuario, "editar", "veiculo", alvo) ? (
           <Link href={`/veiculos/${veiculo.id}/editar`} className="botao botao--primario">

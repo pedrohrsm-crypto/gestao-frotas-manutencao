@@ -19,7 +19,16 @@ const TELAS = [
   { nome: "entrar", caminho: "/entrar", usuario: null },
   { nome: "painel", caminho: "/", usuario: "Beatriz Lima (Gestor de frota)" },
   { nome: "veiculos", caminho: "/veiculos", usuario: "Beatriz Lima (Gestor de frota)" },
+  { nome: "veiculo-novo", caminho: "/veiculos/novo", usuario: "Beatriz Lima (Gestor de frota)" },
+  { nome: "veiculo-detalhe", caminho: "/veiculos", abrir: "FRT1A01", usuario: "Beatriz Lima (Gestor de frota)" },
+  { nome: "veiculo-editar", caminho: "/veiculos", abrir: "FRT1A01", sufixoDeCaminho: "/editar", usuario: "Beatriz Lima (Gestor de frota)" },
+  { nome: "oficinas", caminho: "/oficinas", usuario: "Beatriz Lima (Gestor de frota)" },
+  { nome: "oficina-novo", caminho: "/oficinas/novo", usuario: "Ana Ribeiro (Administrador)" },
+  { nome: "pecas", caminho: "/pecas", usuario: "Beatriz Lima (Gestor de frota)" },
+  { nome: "servicos", caminho: "/servicos", usuario: "Beatriz Lima (Gestor de frota)" },
 ] as const;
+
+type Tela = { nome: string; caminho: string; usuario: string | null; abrir?: string; sufixoDeCaminho?: string };
 
 async function main() {
   mkdirSync(SAIDA, { recursive: true });
@@ -37,13 +46,18 @@ async function main() {
         });
         await contexto.addInitScript((t) => localStorage.setItem("tema", t), tema);
         const page = await contexto.newPage();
-        for (const tela of TELAS) {
+        for (const tela of TELAS as readonly Tela[]) {
           await page.goto("/entrar");
           if (tela.usuario) {
             await page.getByRole("button", { name: `Entrar como ${tela.usuario}` }).click();
             await expect(page.getByRole("heading", { level: 1, name: "Painel" })).toBeVisible({ timeout: 30_000 });
           }
           await page.goto(tela.caminho);
+          if (tela.abrir) {
+            await page.getByRole("link", { name: tela.abrir }).first().click();
+            await page.waitForURL(/\/veiculos\/[^/]+$/);
+            if (tela.sufixoDeCaminho) await page.goto(`${new URL(page.url()).pathname}${tela.sufixoDeCaminho}`);
+          }
           await page.addStyleTag({
             content: `${ESCONDER_INDICADOR}${ESCALA_FONTE ? " html { font-size: 140% !important; }" : ""}`,
           });

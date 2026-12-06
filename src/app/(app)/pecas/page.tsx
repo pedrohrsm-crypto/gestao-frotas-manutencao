@@ -51,7 +51,7 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<R
         chaveDaLinha={(r) => r.id}
         vazio="Nenhum registro encontrado com esses filtros."
         colunas={[
-          { chave: "codigo", titulo: "Código", celula: (r) => r.codigo },
+          { chave: "codigo", titulo: "Código", celula: (r) => <span className="mono">{r.codigo}</span> },
           { chave: "nome", titulo: "Nome", celula: (r) => r.nome },
           { chave: "preco", titulo: "Preço", alinhamento: "direita", celula: (r) => moeda(r.precoCentavos) },
           { chave: "situacao", titulo: "Situação", celula: (r) => <SeloEstado tipo="ativo" ativo={r.ativo} /> },

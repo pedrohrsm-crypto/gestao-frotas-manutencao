@@ -51,7 +51,7 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<R
         vazio="Nenhum registro encontrado com esses filtros."
         colunas={[
           { chave: "nome", titulo: "Nome", celula: (r) => r.nome },
-          { chave: "cnpj", titulo: "CNPJ", celula: (r) => r.cnpj },
+          { chave: "cnpj", titulo: "CNPJ", celula: (r) => <span className="mono">{r.cnpj}</span> },
           { chave: "cidade", titulo: "Cidade", celula: (r) => r.cidade },
           { chave: "telefone", titulo: "Telefone", celula: (r) => r.telefone },
           { chave: "situacao", titulo: "Situação", celula: (r) => <SeloEstado tipo="ativo" ativo={r.ativo} /> },

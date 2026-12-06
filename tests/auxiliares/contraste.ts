@@ -63,6 +63,7 @@ export const PARES: readonly Par[] = [
   { texto: "--cor-texto-suave", fundo: "--cor-superficie-suave", minimo: T, nota: "cabeçalho de tabela na zebra" },
   { texto: "--cor-primaria", fundo: "--cor-fundo", minimo: T, nota: "link na página" },
   { texto: "--cor-primaria", fundo: "--cor-superficie", minimo: T, nota: "link em cartão" },
+  { texto: "--cor-primaria", fundo: "--cor-superficie-suave", minimo: T, nota: "link na zebra da tabela" },
   { texto: "--cor-texto-sobre-primaria", fundo: "--cor-primaria", minimo: T, nota: "botão primário" },
   { texto: "--cor-texto-sobre-primaria", fundo: "--cor-primaria-forte", minimo: T, nota: "botão primário (hover)" },
   { texto: "--cor-primaria", fundo: "--cor-nav-ativo-fundo", minimo: T, nota: "botão secundário (hover)" },
