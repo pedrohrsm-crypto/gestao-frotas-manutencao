@@ -1,3 +1,4 @@
+import { CircleAlert } from "lucide-react";
 import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from "react";
 
 type Base = {
@@ -23,7 +24,8 @@ function Moldura({ rotulo, nome, ajuda, erro, children }: Base & { children: Rea
       ) : null}
       {erro ? (
         <span className="campo__erro" id={`${nome}-erro`} role="alert">
-          {erro}
+          <CircleAlert size={16} strokeWidth={2} aria-hidden="true" />
+          <span>{erro}</span>
         </span>
       ) : null}
     </div>

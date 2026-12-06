@@ -18,11 +18,16 @@
     "db:setup": "tsx scripts/db-setup.ts",
     "db:seed": "tsx prisma/seed.ts",
     "capturas": "tsx scripts/capturas.ts",
+    "capturas:visual": "tsx scripts/capturas-visual.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {
+    "@fontsource/barlow": "5.3.0",
+    "@fontsource/barlow-condensed": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
     "@prisma/adapter-better-sqlite3": "7.10.1",
     "@prisma/client": "7.10.1",
+    "lucide-react": "1.88.0",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"

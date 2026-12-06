@@ -4,6 +4,8 @@ import { prisma } from "@/lib/db";
 import { exigirUsuario } from "@/lib/sessao";
 import { ROTULO_PERFIL } from "@/lib/permissoes";
 import { secoesVisiveis } from "@/lib/navegacao";
+import { IconeSecao } from "@/components/ui/icones";
+import { LinhaDeEstados } from "@/components/ui/LinhaDeEstados";
 
 export const metadata: Metadata = { title: "Painel" };
 
@@ -31,12 +33,22 @@ export default async function Painel() {
           {secoes.map((secao) => (
             <li key={secao.href}>
               <Link href={secao.href} className="cartao cartao-link">
-                <h3>{secao.rotulo}</h3>
+                <h3>
+                  <IconeSecao href={secao.href} tamanho={24} />
+                  {secao.rotulo}
+                </h3>
                 <p className="texto-suave">{secao.descricao}</p>
               </Link>
             </li>
           ))}
         </ul>
+      </section>
+      <section aria-labelledby="titulo-fluxo" className="cartao">
+        <h2 id="titulo-fluxo">Como uma manutenção caminha</h2>
+        <p className="texto-suave">
+          Toda manutenção passa por todas as etapas, na ordem: não há atalho. Reprovada e cancelada encerram o fluxo.
+        </p>
+        <LinhaDeEstados estado={null} rotulo="Fluxo de uma manutenção" />
       </section>
     </div>
   );
