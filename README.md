@@ -56,6 +56,12 @@ O detalhe do domínio está em [`docs/DOMINIO.md`](docs/DOMINIO.md).
 | ![Detalhe da manutenção](docs/img/manutencao-detalhe.png) **Manutenção** concluída: orçamento aprovado e linha do tempo. | ![Orçamento](docs/img/orcamento.png) **Orçamento** da oficina, com itens do catálogo e total em tempo real. |
 | ![Relatórios](docs/img/relatorios.png) **Relatórios** com exportação CSV. | ![Auditoria](docs/img/auditoria.png) **Auditoria** com filtros e acesso ao antes e depois. |
 
+Tema escuro (o app segue a preferência do sistema e tem um botão para alternar):
+
+| | | |
+|---|---|---|
+| ![Painel no tema escuro](docs/img/painel-escuro.png) **Painel** em escuro. | ![Manutenção no tema escuro](docs/img/manutencao-detalhe-escuro.png) **Manutenção** concluída em escuro. | ![Auditoria no tema escuro](docs/img/auditoria-escuro.png) **Auditoria** em escuro. |
+
 As imagens e o GIF são gerados do app real por `npm run capturas` (ver [Capturas](#capturas)).
 
 ## Demonstração
@@ -101,9 +107,9 @@ npm run build
 npm run e2e         # Playwright: sobe o app com o banco de seed
 ```
 
-Números medidos em 2026-12-05, na `main` no commit `78712db`, com Node 22.23.5:
+Números medidos em 2026-12-06, na `main` no commit `cabba48` (`npm test` e `npx playwright test --list`), com Node 22.23.5:
 
-- `npm test`: **239 testes aprovados em 17 arquivos**.
+- `npm test`: **265 testes aprovados em 20 arquivos**.
 - `npx playwright test --list`: **21 testes em 6 arquivos**, incluindo `e2e/ponta-a-ponta.spec.ts`, que percorre o
   fluxo com os quatro perfis e confere o rastro no histórico do veículo, no CSV e na auditoria, e `e2e/demo.spec.ts`,
   que confere o modo demonstração.
@@ -114,7 +120,7 @@ O CI (GitHub Actions) roda lint, typecheck, testes, build e e2e em cada PR e na 
 
 ```bash
 npm run db:setup     # o fluxo do GIF grava uma manutenção nova: parta de um banco recém-criado
-npm run capturas     # regenera docs/img/*.png e docs/img/fluxo.gif
+npm run capturas     # regenera docs/img/*.png (claro e escuro) e docs/img/fluxo.gif
 ```
 
 O script (`scripts/capturas.ts`) usa o Playwright (Chromium, `locale: pt-BR`, fuso de São Paulo) para navegar o
@@ -158,6 +164,7 @@ flowchart LR
   `+`, `-` ou `@` recebem um apóstrofo, para que o Excel não as execute.
 - **Erros tipados, sem silêncio.** Ações de servidor devolvem erro tipado para a tela; `catch` vazio é proibido
   por lint e toda escrita confere o registro afetado.
+- **Tema escuro por tokens.** Toda cor vem de variáveis CSS em `src/app/globals.css`, com um par claro e escuro; o tema segue a preferência do sistema, pode ser alternado na interface e tem contraste AA conferido por teste automatizado.
 - **Processo.** Cada frente de trabalho vai em branch própria, com PR, CI verde e revisão antes do **merge commit**
   na `main` (sem squash nem rebase), o que preserva o histórico de cada entrega.
 
