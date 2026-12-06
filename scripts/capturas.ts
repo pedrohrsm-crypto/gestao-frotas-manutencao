@@ -71,6 +71,21 @@ async function adicionarItem(page: Page, n: number, item: string, quantidade: st
   if (valor) await page.getByLabel(`Valor unitário em reais (item ${n})`).fill(valor);
 }
 
+/** Telas do README no tema escuro (o tema vem de `localStorage` e do `colorScheme` do contexto). */
+async function imagensEscuras(page: Page) {
+  console.log("Imagens no tema escuro");
+  await entrarComo(page, "Carlos Nunes", "Gestor de frota");
+  await page.mouse.move(0, 0);
+  await foto(page, "painel-escuro.png");
+  await page.goto("/manutencoes/man-09");
+  await expect(page.getByRole("heading", { name: "Linha do tempo" })).toBeVisible(T);
+  await foto(page, "manutencao-detalhe-escuro.png");
+  await entrarComo(page, "Ana Ribeiro", "Administrador");
+  await page.goto("/auditoria");
+  await expect(page.getByRole("heading", { level: 1, name: "Auditoria" })).toBeVisible(T);
+  await foto(page, "auditoria-escuro.png");
+}
+
 async function imagensEstaticas(page: Page) {
   console.log("Imagens estáticas");
   await entrarComo(page, "Beatriz Lima", "Gestor de frota");
@@ -194,12 +209,26 @@ async function main() {
       timezoneId: "America/Sao_Paulo",
       viewport: { width: LARGURA, height: ALTURA },
       deviceScaleFactor: 1,
+      colorScheme: "light",
     });
+    await contexto.addInitScript(() => localStorage.setItem("tema", "claro"));
     const page = await contexto.newPage();
     await imagensEstaticas(page);
     const quadros = await quadrosDoFluxo(page, pastaQuadros);
     if (quadros < 2) throw new Error("fluxo sem quadros suficientes para o GIF");
     montarGif(pastaQuadros, path.join(SAIDA, "fluxo.gif"));
+
+    const escuro = await navegador.newContext({
+      baseURL: URL_BASE,
+      locale: "pt-BR",
+      timezoneId: "America/Sao_Paulo",
+      viewport: { width: LARGURA, height: ALTURA },
+      deviceScaleFactor: 1,
+      colorScheme: "dark",
+    });
+    await escuro.addInitScript(() => localStorage.setItem("tema", "escuro"));
+    await imagensEscuras(await escuro.newPage());
+    await escuro.close();
   } finally {
     await navegador.close();
     rmSync(pastaQuadros, { recursive: true, force: true });
