@@ -143,6 +143,12 @@ flowchart LR
     R --> C["csv.ts<br/>(CSV pt-BR)"]
 ```
 
+## Competências
+
+**Principais:** Next.js · TypeScript · Prisma ORM · Controle de acesso baseado em papéis (RBAC) · Testes de integração
+
+**Também usadas:** Máquinas de estado · Auditoria de dados · SQLite · Playwright · Design responsivo
+
 ## Decisões técnicas
 
 - **Next.js 16 + Prisma + SQLite local.** O objetivo é que quem abre o repositório rode tudo com poucos comandos,
